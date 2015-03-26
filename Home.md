@@ -34,7 +34,7 @@ var Indent = new Schema({
     itemId: {type: Schema.ObjectId, ref: 'Item'},
     number: Number
   }],
-  date: Date,
+  date: {type: Date, default: new Date()},
   isPaid: {type: Boolean, default: false}
 });
 
