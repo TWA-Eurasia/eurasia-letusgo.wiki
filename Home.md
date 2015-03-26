@@ -28,20 +28,20 @@ var User = new Schema({
 });
 
 var Indent = new Schema({
-  userId: {type: Schema.ObjectId, ref: 'User'},
+  user: {type: Schema.ObjectId, ref: 'User'},
 
   items: [{
-    itemId: {type: Schema.ObjectId, ref: 'Item'},
+    item: {type: Schema.ObjectId, ref: 'Item'},
     number: Number
   }],
-  date: {type: Date, default: new Date()},
+  date: Date,
   isPaid: {type: Boolean, default: false}
 });
 
 var Cart = new Schema({
-  userId: {type: Schema.ObjectId, ref: 'User'},
-  items: [{
-    itemId: {type: Schema.ObjectId, ref: 'Item'},
+  user: {type: Schema.ObjectId, ref: 'User'},
+  cartItems: [{
+    item: {type: Schema.ObjectId, ref: 'Item'},
     number: Number,
     indented: {type: Boolean, default: false}
   }]
@@ -49,7 +49,7 @@ var Cart = new Schema({
 
 var MainCategory = new Schema({
   name: String,
-  childId: [{
+  childCategories: [{
     type: Schema.ObjectId,
     ref: 'ChildCategory'
   }]
@@ -57,10 +57,9 @@ var MainCategory = new Schema({
 
 var ChildCategory = new Schema({
   name: String,
-  superId: {
+  superCategory: {
     type: Schema.ObjectId,
     ref: 'MainCategory'
   }
 });
-
 ```
